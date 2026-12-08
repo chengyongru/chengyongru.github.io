@@ -1,12 +1,13 @@
 ---
 title: "Cheng Yongru"
-resumeSubtitle: "机器学习 / 深度学习算法工程师｜千万级端侧判别建模与 AI 系统工程"
+resumeSubtitle: "机器学习工程师｜判别式建模与 AI 系统工程"
 type: "resume"
 layout: "single"
 url: "/resume/public/algo/"
 resumeLanguage: "zh-CN"
 alternateResumeLabel: "Agent 版"
 alternateResumeURL: "/resume/public/"
+hideResumeLocation: true
 robotsNoIndex: true
 searchHidden: true
 outputs: ["HTML"]
@@ -22,34 +23,34 @@ build:
 
   <article class="resume-entry resume-entry-featured">
     <header class="resume-entry-header">
-      <h3>某终端安全厂商｜机器学习工程师</h3>
-      <div class="resume-entry-meta"><time datetime="2025-05">2025 年 5 月 — 至今</time><span class="resume-badge">SECURITY</span></div>
+      <h3>安全技术企业｜机器学习工程师</h3>
+      <div class="resume-entry-meta"><time datetime="2025">2025 — 至今</time><span class="resume-badge">SECURITY</span></div>
     </header>
-    <p class="resume-entry-scope">端到端负责千万级端侧恶意软件检测模型、多示例/跨模态安全算法、百万级弱监督数据治理与逆向 Agent 平台的研发上线。</p>
+    <p class="resume-entry-scope">负责恶意样本判别式检测模型、多示例与多模态检测算法、大规模弱监督数据治理及内部自动逆向 Agent 的研发与落地。</p>
     <ul class="resume-highlights">
-      <li><strong>高基数二进制序列建模与千万级端侧交付</strong>：主导 PE/ELF 检测模型由树模型（80+ MB）升级至 <strong>Transformer Encoder</strong>；针对近亿级唯一 32-bit 特征哈希词表爆炸，设计 <strong>16-bit 高低位拆分（65K 词表）+ <code>stride=2 Conv1d</code> 局部语义合并</strong>架构（8.8M 参数），结合 <strong>CBLoss</strong> 与特征空间对抗训练；经 ONNX INT8 量化压缩 <strong>72%+</strong>（单模型 &lt;10 MB，双模型 &lt;20 MB）随终端客户端正式发布，千万级样本基准中<strong>误报率相对降低 94%+（压降至 &lt;1%，50 万+系统白名单误报率 &lt;0.25%），召回率提升 13pp+ 至 92%+（高频仿冒远控家族查杀率 +54%+）</strong>。</li>
-      <li><strong>多模态/长脚本多示例学习（MIL）与抗噪优化</strong>：针对解包多子流“包级有标签、恶意子流未知”及空白行为引发的标签错位，构建融合静态结构、字符串与 <strong>BPE 动态 API 序列</strong>的 <strong>Attention 多模态 MIL</strong>（支持 Top-K 可疑子流白盒归因），引入 <strong>GCE（广义交叉熵）退火损失</strong>抑制噪声梯度，在 70 万+去重样本集上 <strong>F1 较线上基线提升 4.08pp（达 0.957+）</strong>；针对超长恶意脚本大 Bag 显存溢出，设计数学等价全量训练的<strong>无梯度全块探路 + 最大 Logit 单块带梯度重算</strong>，配合端侧 <strong>Early-Exit</strong>（~12.5 ms/块）规避全扫开销。</li>
-      <li><strong>500 万样本弱监督治理、抗漂移评估与相似检索</strong>：审计 500 万样本多引擎日志，从零实现 EM <strong>Dawid-Skene 类别混淆矩阵估计器</strong>与冲突弃权规则（剥离 90 万+伪白冲突标签）及双层 NMF 家族聚类；基于查壳剥离安装包外壳污染，废除随机切分泄露并确立<strong>时间跨期切分基准</strong>治理概念漂移；将 TLSH 局部敏感哈希按位拆解为 <strong>280 维二值向量</strong>构建 HNSW 两阶段检索（Top-1000 粗排 <strong>0.90 ms</strong> + 精排 <strong>7.31 ms</strong>），剔除 <strong>64%+</strong> 机械变种冗余。</li>
-      <li><strong>小样本“零误报”伪装木马跨模态身份矛盾检测</strong>：针对高频仿冒国民软件木马在小样本下黑盒分类严重过拟合（泛化召回仅 19%）与端侧 <strong>0 误报</strong>刚性约束，将问题重构为“声称身份 vs. 真实签名”跨模态矛盾检索；自动化构建 <strong>170+ GiB / 950+ 正版软件多版本向量库</strong>，设计图标成对视觉 XGBoost（~55 KB，1.3 ms）、全节区字符串 TF-IDF 代码指纹（~50 KB，&lt;1 ms）等多算子检索与 Lua 判定框架，跨版本正版验证实现 <strong>0 误报、仿冒召回率 94.9%</strong>。</li>
-      <li><strong>C/Python 内存流扩展与 32x 高性能训练基建</strong>：开发子进程隔离的 C/Python 内存流解包扩展消除磁盘 I/O（千文件中位耗时 <strong>0.399s → 0.084s，提速 4.75x</strong>），定位并向上游修复开源 C++ <code>LIEF</code> 库 PE 动态重定位解析死循环缺陷（<a href="https://github.com/lief-project/LIEF/pull/1274" target="_blank" rel="noopener noreferrer">PR #1274</a>）；结合向量化特征合并与 <strong>Apache Arrow <code>mmap</code> 零拷贝管线</strong>，将百万级样本单 Epoch 训练耗时由 <strong>16 小时压至 30 分钟（提速 32x）</strong>。</li>
-      <li><strong>生产级恶意样本逆向 Agent 与动态沙箱集群 MCP</strong>：从零自研逆向 Agent 运行时，自建 <strong>5 节点 KVM 薄盘快照动态沙箱集群 MCP</strong>（回滚 ~12s）并重构静态反编译 MCP（根治管道死锁与 JVM 生命周期缺陷）；通过前缀缓存稳定化与 Checkpoint 压缩在 <strong>40M–50M Token</strong> 长程分析中达 <strong>97%+ KV Cache 命中率</strong>，自主运行 <strong>2–5 小时</strong>产出定性报告（人工约 2 天），供安全团队日常生产使用。</li>
+      <li><strong>高基数二进制序列检测建模与量化部署</strong>：将检测模型由传统树模型升级为 <strong>Transformer Encoder</strong>；针对数千万规模 32-bit 离散特征哈希导致的词表膨胀问题，将其拆分为 16-bit 高低位子块并通过 <code>stride=2 Conv1d</code> 合并局部特征，配合 <strong>CBLoss</strong> 与特征空间梯度对抗训练；经 ONNX INT8 量化将模型体积压缩逾 70% 后交付低资源环境推理，在千万级样本基准上较旧基线大幅降低误报并提升检出召回。</li>
+      <li><strong>多模态与长脚本多示例学习（MIL）</strong>：针对解包多子流“仅知包级标签、未知具体恶意子流”及行为未触发导致的标签错位，构建融合静态结构、字符串与 BPE 动态 API 序列的 <strong>Attention 多模态 MIL</strong>（输出高权重子流辅助误报归因），使用 <strong>GCE（广义交叉熵）</strong>降低错位噪声样本梯度拉扯，在数十万级去重样本集上较基线提升约 4 个百分点 F1；针对长脚本滑窗分块过多引发的显存溢出，先以 <code>no_grad</code> 分批遍历全部分块定位最大 Logit 块，再仅对该块执行单次带梯度前向，并在推理侧配置高置信度 <strong>Early-Exit</strong>。</li>
+      <li><strong>弱监督标签整理、抗漂移评估与相似样本检索</strong>：分析数百万样本的多扫描源日志，从零实现基于 EM 的 <strong>Dawid-Skene 类别混淆矩阵估计</strong>与高冲突源弃权规则，结合层次化 NMF 做家族细化聚类；依据打包特征剥离外壳污染样本，改随机切分为<strong>按时间跨期划分</strong>以评估概念漂移下的真实泛化；将 TLSH 局部敏感哈希按位展开为二值稠密向量构建 HNSW 两阶段相似检索（毫秒级粗排 + 精确重排），过滤逾六成重复机械变种。</li>
+      <li><strong>小样本伪装样本多模态一致性核验</strong>：针对伪装软件在少量标注样本下直接训练端到端分类器严重过拟合及业务极低误报要求，改为核验“样本外显身份与真实签名是否矛盾”；自动化构建大规模多版本白样本特征库，组合视觉成对特征轻量树模型、内部字符串 TF-IDF 分布与元数据算子做交叉核验，在跨版本留出验证集上保持零误报与高检出率。</li>
+      <li><strong>内存流解包接口与训练管线加速</strong>：编写子进程隔离的 C/Python 内存流解包扩展替代磁盘临时文件读写（单样本中位耗时缩短约 4.7x），使用 <code>py-spy</code> 定位修复第三方 C++ 二进制解析库处理特定结构时的死循环缺陷并补充超时进程隔离；配合向量化特征合并与 <strong>Apache Arrow <code>mmap</code> 数据管线</strong>，将百万级样本单 Epoch 训练耗时由十余小时缩短至半小时级。</li>
+      <li><strong>恶意样本自动逆向 Agent 与动态沙箱集群</strong>：开发内部逆向分析 Agent，搭建多节点 KVM 薄盘快照动态沙箱集群 MCP 并改造静态反编译 MCP（修复子进程管道阻塞死锁与会话断开误停后端运行时问题）；通过固定前缀缓存与 Checkpoint 压缩在数千万 Token 长任务中维持高比例 KV Cache 命中率，单任务连续运行数小时输出可溯源初筛报告。</li>
     </ul>
   </article>
 
   <article class="resume-entry">
     <header class="resume-entry-header">
-      <h3>国内头部通信与终端科技企业｜软件工程师</h3>
-      <div class="resume-entry-meta"><time datetime="2024-04">2024 年 4 月 — 2025 年 4 月</time><span class="resume-badge">SYSTEMS</span></div>
+      <h3>大型互联网与科技企业｜软件工程师</h3>
+      <div class="resume-entry-meta"><time datetime="2024">2024 — 2025</time><span class="resume-badge">SYSTEMS</span></div>
     </header>
-    <p class="resume-entry-scope">负责大型终端操作系统底层 C++ SDK 的即时通信模块（消息收发与严格有序性保证），参与跨进程通信（IPC）优化，并在缺乏常规检测工具的受限系统环境下通过埋点与源码审计定位修复 C++ 内存及 FD 泄漏缺陷。</p>
+    <p class="resume-entry-scope">负责客户端基础通信 C++ SDK 开发（即时消息收发与时序一致性保证），参与跨进程通信（IPC）优化，通过日志埋点与代码审计排查修复 C++ 内存及文件描述符（FD）泄漏。</p>
   </article>
 
   <article class="resume-entry resume-entry-compact">
     <header class="resume-entry-header">
-      <h3>某工业新能源科技企业｜算法工程师</h3>
-      <div class="resume-entry-meta"><time datetime="2023-05">2023 年 5 月 — 2024 年 4 月</time><span class="resume-badge">ALGORITHMS</span></div>
+      <h3>数据智能企业｜算法工程师</h3>
+      <div class="resume-entry-meta"><time datetime="2023">2023 — 2024</time><span class="resume-badge">ALGORITHMS</span></div>
     </header>
-    <p class="resume-entry-scope">承接风电运维 TB 级风机 SCADA 数据清洗与特征构造，基于 PyTorch 完成风速/功率预测及叶片缺陷视觉检测模型训练上线。</p>
+    <p class="resume-entry-scope">处理 TB 级设备传感器时序数据并构建多维特征，基于 PyTorch 完成多变量时序预测及巡检图像缺陷检测模型的训练部署。</p>
   </article>
 </section>
 
@@ -61,13 +62,13 @@ build:
     <header class="resume-entry-header">
       <h3><a href="https://github.com/HKUDS/nanobot" target="_blank" rel="noopener noreferrer">nanobot</a>｜核心维护者（Core Maintainer）</h3>
       <div class="resume-entry-meta">
-        <time datetime="2026-02">2026 年 2 月 — 至今</time>
+        <time datetime="2026">2026 — 至今</time>
         <span class="resume-badge">MAINTAINER</span>
       </div>
     </header>
     <ul class="resume-highlights">
-      <li><strong>核心维护与架构演进</strong>：作为轻量 Agent Runtime <strong>nanobot（50K+ GitHub Stars）核心维护者</strong>拥有独立 PR 合入权，累计贡献 <strong>1,700+ Commits</strong>、合入 <strong>1,000+ PR</strong>、审阅 <strong>370+ 社区 PR</strong>，维护 <a href="https://nanobot.wiki" target="_blank" rel="noopener noreferrer">nanobot.wiki</a> 与社区开发者生态。</li>
-      <li><strong>推理上下文与运行时可靠性</strong>：主导<a href="https://github.com/HKUDS/nanobot/pull/5172" target="_blank" rel="noopener noreferrer">前缀缓存友好的分层上下文压缩</a>（热缓存命中率 99.28%，兼容原生加密压缩态摘要续接）、<a href="https://github.com/HKUDS/nanobot/pull/2717" target="_blank" rel="noopener noreferrer">Dream 双阶段异步记忆</a>、<a href="https://github.com/HKUDS/nanobot/pull/5566" target="_blank" rel="noopener noreferrer">Subagent 并发准入队列</a>、<a href="https://github.com/HKUDS/nanobot/pull/3756" target="_blank" rel="noopener noreferrer">跨 Provider 熔断路由</a>与<a href="https://github.com/HKUDS/nanobot/pull/5481" target="_blank" rel="noopener noreferrer">调用观测体系</a>。</li>
+      <li><strong>项目维护</strong>：参与开源轻量 Agent Runtime <strong>nanobot（50K+ GitHub Stars）</strong>架构演进、特性开发与社区 PR 审阅合入（合入 950+ PR、审阅 370+ 社区 PR），维护文档站 <a href="https://nanobot.wiki" target="_blank" rel="noopener noreferrer">nanobot.wiki</a>。</li>
+      <li><strong>上下文与运行时机制</strong>：设计并实现<a href="https://github.com/HKUDS/nanobot/pull/5172" target="_blank" rel="noopener noreferrer">复用 Prefix Cache 的分层上下文压缩</a>（兼容原生加密压缩态二次摘要提取）、<a href="https://github.com/HKUDS/nanobot/pull/2717" target="_blank" rel="noopener noreferrer">Dream 双阶段异步记忆</a>、<a href="https://github.com/HKUDS/nanobot/pull/5566" target="_blank" rel="noopener noreferrer">Subagent 并发排队调度</a>、<a href="https://github.com/HKUDS/nanobot/pull/3756" target="_blank" rel="noopener noreferrer">跨 Provider 故障转移与熔断</a>及<a href="https://github.com/HKUDS/nanobot/pull/5481" target="_blank" rel="noopener noreferrer">调用观测模块</a>。</li>
     </ul>
   </article>
 </section>
@@ -75,17 +76,17 @@ build:
 <section class="resume-section resume-skills-section" aria-labelledby="skills-heading">
   <header class="resume-section-heading"><h2 id="skills-heading">核心技术栈</h2></header>
   <div class="resume-skill-grid">
-    <article><h3>深度学习与建模</h3><p>PyTorch、Transformer Encoder、Attention 多示例学习（MIL）、GCE 抗噪损失、对抗训练、跨模态检索</p></article>
-    <article><h3>数据与相似检索</h3><p>Dawid-Skene（EM 混淆矩阵）弱监督融合、双层 NMF 聚类、跨期漂移评估、TLSH 位拆解 HNSW 检索、CBLoss</p></article>
-    <article><h3>高性能与端侧</h3><p>Apache Arrow <code>mmap</code> 零拷贝管线、C/Python 内存流扩展、ONNX INT8 量化与 Early-Exit 推理、C++ IPC/内存排障</p></article>
-    <article><h3>Agent 与语言</h3><p>Python（asyncio）、C/C++；超长程 Agent Runtime、Prefix Caching、KVM 动态沙箱与反编译 MCP、Langfuse</p></article>
+    <article><h3>深度学习与建模</h3><p>PyTorch、Transformer Encoder、Attention 多示例学习（MIL）、GCE 抗噪损失、对抗训练、多模态特征检索</p></article>
+    <article><h3>数据与相似检索</h3><p>Dawid-Skene（EM 混淆矩阵）弱监督标签融合、NMF 聚类、跨期漂移评估、TLSH 位展开 HNSW 检索、CBLoss</p></article>
+    <article><h3>训练与推理工程</h3><p>Apache Arrow <code>mmap</code> 数据管线、C/Python 内存流扩展、ONNX INT8 量化与 Early-Exit 推理、C++ IPC/内存排障</p></article>
+    <article><h3>Agent 与语言</h3><p>Python（asyncio）、C/C++；Agent Runtime、Prefix Caching、KVM 动态沙箱与反编译 MCP、Langfuse</p></article>
   </div>
 </section>
 
 <section class="resume-section resume-education" aria-labelledby="education-heading">
   <header class="resume-section-heading"><h2 id="education-heading">教育背景</h2></header>
   <article class="resume-education-entry">
-    <h3>北京某 211 高校｜全日制本科</h3>
-    <time datetime="2019-09">2019 年 9 月 — 2023 年 6 月</time>
+    <h3>全日制本科</h3>
+    <time datetime="2019">2019 — 2023</time>
   </article>
 </section>
