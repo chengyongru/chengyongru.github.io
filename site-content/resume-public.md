@@ -1,5 +1,5 @@
 ---
-title: "Cheng Yongru"
+title: "程泳儒"
 resumeSubtitle: "AI Agent 系统工程师｜nanobot 核心维护者"
 type: "resume"
 layout: "single"
@@ -28,13 +28,12 @@ build:
         <span class="resume-badge">MAINTAINER</span>
       </div>
     </header>
-    <p class="resume-entry-scope">开源轻量 Agent Runtime（50K+ GitHub Stars）核心维护者，参与架构迭代、功能开发与社区 PR 审阅合入（合入 950+ PR、审阅 370+ 社区 PR），维护 <a href="https://nanobot.wiki" target="_blank" rel="noopener noreferrer">nanobot.wiki</a>。</p>
+    <p class="resume-entry-scope">开源轻量 Agent Runtime（50K+ GitHub Stars）核心维护者，参与架构演进、核心机制开发与社区 PR 审阅合入（合入 950+ PR、审阅 370+ 社区 PR），维护 <a href="https://nanobot.wiki" target="_blank" rel="noopener noreferrer">nanobot.wiki</a>。</p>
     <ul class="resume-highlights">
-      <li><strong>分层上下文压缩与状态续接</strong>：设计<a href="https://github.com/HKUDS/nanobot/pull/5172" target="_blank" rel="noopener noreferrer">分层压缩机制</a>，按已发送历史与未发送增量划分边界，使摘要请求保持 System Prompt、历史与工具定义前缀一致以复用 <strong>Prefix Cache</strong>（测试集热缓存命中率 99.28%）；兼容 Provider 原生加密压缩态并二次提取文本摘要供记忆模块消费，统一<a href="https://github.com/HKUDS/nanobot/pull/5694" target="_blank" rel="noopener noreferrer">从 Summary Checkpoint 恢复回放</a>以避免历史大体积工具输出回流超出上下文预算。</li>
-      <li><strong>异步长期记忆（Dream）与技能沉淀</strong>：设计并实现 <a href="https://github.com/HKUDS/nanobot/pull/2717" target="_blank" rel="noopener noreferrer">Dream 双阶段记忆机制</a>，不依赖外部向量库，将会话归档与后台知识整理分开执行（支持版本回滚与工作区自定义规则），并复用该调度管线实现<a href="https://github.com/HKUDS/nanobot/pull/3048" target="_blank" rel="noopener noreferrer">跨会话重复流程抽取与 Skills 去重合并</a>。</li>
-      <li><strong>长程任务控制、运行态干预与并发调度</strong>：实现 <strong>Long-Horizon Goal 持久化</strong>处理 ReAct 循环无工具调用早停问题；设计<a href="https://github.com/HKUDS/nanobot/pull/3042" target="_blank" rel="noopener noreferrer">运行中指令追加（Mid-Turn Steering）</a>，支持长任务执行期间动态补充上下文并作用于后续推理步；调整 <a href="https://github.com/HKUDS/nanobot/pull/5566" target="_blank" rel="noopener noreferrer">Subagent 并发队列</a>，分离同批并行发起与信号量并发上限控制，超额任务进入生命周期队列排队并支持取消。</li>
-      <li><strong>事件触发调度、容错路由与性能整理</strong>：实现<a href="https://github.com/HKUDS/nanobot/pull/4591" target="_blank" rel="noopener noreferrer">本地事件触发</a>与<a href="https://github.com/HKUDS/nanobot/pull/4299" target="_blank" rel="noopener noreferrer">定时任务</a>，通过持久化队列连接外部脚本/Webhook 事件与原会话执行；完成<a href="https://github.com/HKUDS/nanobot/pull/3756" target="_blank" rel="noopener noreferrer">跨 Provider 故障转移与熔断</a>及<a href="https://github.com/HKUDS/nanobot/pull/5481" target="_blank" rel="noopener noreferrer">模型调用观测</a>（统计 Token、缓存命中与耗时，不落盘正文）；落地<a href="https://github.com/HKUDS/nanobot/pull/6919" target="_blank" rel="noopener noreferrer">闲置词表卸载</a>、<a href="https://github.com/HKUDS/nanobot/pull/7014" target="_blank" rel="noopener noreferrer">覆盖索引会话列表查询</a>与<a href="https://github.com/HKUDS/nanobot/pull/6999" target="_blank" rel="noopener noreferrer">模块级测试影响分析</a>。</li>
-      <li><strong>SDK 扩展点、MCP 接入与工作台</strong>：设计 <a href="https://github.com/HKUDS/nanobot/pull/5111" target="_blank" rel="noopener noreferrer">Python SDK 扩展接口</a>、<a href="https://github.com/HKUDS/nanobot/pull/4176" target="_blank" rel="noopener noreferrer">生命周期钩子</a>及插件化<a href="https://github.com/HKUDS/nanobot/pull/4908" target="_blank" rel="noopener noreferrer">渠道</a>/<a href="https://github.com/HKUDS/nanobot/pull/3729" target="_blank" rel="noopener noreferrer">工具</a>注册机制；完成<a href="https://github.com/HKUDS/nanobot/pull/5316" target="_blank" rel="noopener noreferrer">远程 MCP OAuth 接入</a>与工具热加载、<a href="https://github.com/HKUDS/nanobot/pull/5525" target="_blank" rel="noopener noreferrer">PDF/Office 按需片段检索</a>、<a href="https://github.com/HKUDS/nanobot/pull/5322" target="_blank" rel="noopener noreferrer">多窗格 WebUI 工作台</a>及<a href="https://github.com/HKUDS/nanobot/pull/5358" target="_blank" rel="noopener noreferrer">跨会话消息协作</a>。</li>
+      <li><strong>复用前缀缓存的分层上下文压缩与状态续接</strong>：设计<a href="https://github.com/HKUDS/nanobot/pull/5172" target="_blank" rel="noopener noreferrer">分层压缩机制</a>，按已发送历史与未发送增量划分边界，使摘要生成请求自身保持 System Prompt、历史消息与工具定义前缀不变以命中 <strong>Prefix Cache</strong>；针对 OpenAI Responses API 等原生压缩返回加密状态、下游无法直接读取的问题，在压缩态上二次提取文本摘要供记忆模块消费；统一<a href="https://github.com/HKUDS/nanobot/pull/5694" target="_blank" rel="noopener noreferrer">从 Summary Checkpoint 恢复回放</a>，避免按固定轮数回溯时将已归档的大体积工具输出重新带回上下文。</li>
+      <li><strong>双阶段异步记忆（Dream）与工作流沉淀</strong>：设计并实现 <a href="https://github.com/HKUDS/nanobot/pull/2717" target="_blank" rel="noopener noreferrer">Dream 长期记忆机制</a>，不引入外部向量库，将实时会话归档与后台知识整合解耦（支持增量合并、版本回滚与工作区自定义整理规则）；复用同一后台整合管线实现<a href="https://github.com/HKUDS/nanobot/pull/3048" target="_blank" rel="noopener noreferrer">跨会话重复路径抽取与 Skills 去重合并</a>，避免为技能沉淀单独扩张运行时复杂度。</li>
+      <li><strong>长程执行控制、运行态干预与并发准入</strong>：实现 <strong>Long-Horizon Goal 持久化</strong>解决长任务在无工具调用轮次过早终止的问题；设计<a href="https://github.com/HKUDS/nanobot/pull/3042" target="_blank" rel="noopener noreferrer">运行中指令追加（Mid-Turn Steering）</a>，支持任务执行中途注入补充约束并在下一推理步生效；重构 <a href="https://github.com/HKUDS/nanobot/pull/5566" target="_blank" rel="noopener noreferrer">Subagent 并发调度</a>，分离同批并行发起与信号量容量准入控制，超额任务交由生命周期队列排队与取消，避免瞬时满载在工具入口直接失败。</li>
+      <li><strong>多模型软故障容错与宿主扩展架构</strong>：设计<a href="https://github.com/HKUDS/nanobot/pull/3756" target="_blank" rel="noopener noreferrer">跨 Provider 故障转移与熔断机制</a>（除异常状态码外拦截空响应截断等软故障）及持久化队列驱动的<a href="https://github.com/HKUDS/nanobot/pull/4591" target="_blank" rel="noopener noreferrer">本地事件触发</a>；构建 <a href="https://github.com/HKUDS/nanobot/pull/5111" target="_blank" rel="noopener noreferrer">Python SDK 扩展接口</a>、<a href="https://github.com/HKUDS/nanobot/pull/4176" target="_blank" rel="noopener noreferrer">运行生命周期钩子</a>及自注册插件化<a href="https://github.com/HKUDS/nanobot/pull/4908" target="_blank" rel="noopener noreferrer">渠道</a>/<a href="https://github.com/HKUDS/nanobot/pull/3729" target="_blank" rel="noopener noreferrer">工具</a>契约，支持宿主系统无侵入注入上下文与扩展能力。</li>
     </ul>
   </article>
 
@@ -43,12 +42,12 @@ build:
       <h3>安全技术企业｜机器学习工程师</h3>
       <div class="resume-entry-meta"><time datetime="2025">2025 — 至今</time><span class="resume-badge">SECURITY</span></div>
     </header>
-    <p class="resume-entry-scope">负责内部恶意样本自动分析 Agent、静动态逆向 MCP 工具链及恶意代码检测模型的开发与落地。</p>
+    <p class="resume-entry-scope">负责内部恶意样本自动逆向分析 Agent、静动态分析底层基础设施及恶意代码检测模型的研发交付。</p>
     <ul class="resume-highlights">
-      <li><strong>恶意样本自动逆向分析 Agent</strong>：开发内部自动分析 Agent 运行时，对接任务平台异步回调与内部 IM 流式交互，按用户隔离工作区与会话；要求能力判定附带地址或偏移证据并结合本地 ATT&amp;CK 数据校验以减少幻觉，采用“云端模型规划 + 本地轻量模型执行子任务”控制长任务开销，单次连续运行数小时输出初筛分析报告，供安全分析团队日常使用。</li>
-      <li><strong>长任务缓存优化与宿主进程保护</strong>：拆分固定静态系统前缀与动态运行时元数据，配合带会话锁的 Checkpoint 压缩，在数千万 Token 规模的长任务中维持高比例 KV Cache 命中率，并通过插件延迟加载显著缩短冷启动耗时；为避免 Agent 清理残留进程时误停宿主服务、同时保留其管理辅助进程的能力，补充系统进程终止权限隔离（ACL）、宿主 PID 注入与工具执行前日志落盘。</li>
-      <li><strong>动态沙箱集群与静态反编译 MCP</strong>：基于三层 <code>qcow2</code> 薄盘快照搭建多节点 KVM 并发沙箱集群并封装为 MCP 服务（内存快照秒级回滚），修复模拟环境 DNS 降权绑定问题并配置真网透明代理抓包链路，配合分层 JSON 读取 MCP 避免数兆沙箱报告撑满上下文；改造静态反编译 MCP 服务，修复子进程管道阻塞死锁与长连接会话断开误停后端运行时问题，移除冗余向量库依赖并改为按项目锁隔离与按需反汇编。</li>
-      <li><strong>二进制检测模型与伪装样本一致性核验</strong>：将高基数二进制分块哈希特征拆分为低位子块并经一维卷积局部合并以控制词表规模，基于 <strong>Transformer Encoder</strong> 建模跨区段依赖，结合类别平衡损失、对抗训练与 ONNX INT8 量化交付低资源环境推理；针对伪装样本在小样本下直接训练分类器易过拟合问题，构建多版本白样本特征库，通过视觉特征、内部字符串分布与签名信息交叉核验识别仿冒样本。</li>
+      <li><strong>长耗时恶意样本自动逆向 Agent</strong>：自研面向复杂二进制逆向的 Agent 运行时；针对多轮逆向易产生归因幻觉与单样本数千万 Token 推理成本过高问题，约束每项恶意能力结论绑定反汇编地址或动态行为证据，并采用“云端大模型规划定性 + 本地部署模型执行确定性子任务”分工，将原本需人工约 2 天的逆向初筛压缩至数小时内自主完成，供安全分析团队日常使用。</li>
+      <li><strong>长会话前缀缓存锁定与宿主进程权限隔离</strong>：分离静态系统指令前缀与每轮动态运行时元数据，配合带会话互斥锁的可回放 Checkpoint 压缩（防止自动与手动压缩并发冲突覆盖游标），在数千万 Token 规模的长程逆向任务中维持高比例 KV Cache 命中率；针对 Agent 需保留清理卡死辅助进程能力、用命令字符串黑名单会误伤正常功能而放开又易误停宿主服务的问题，在操作系统权限层限制宿主进程被外部终止（进程 ACL），配合宿主 PID 注入与执行前同步落盘审计。</li>
+      <li><strong>KVM 动态沙箱集群与反编译 MCP 并发死锁治理</strong>：基于三层 <code>qcow2</code> 薄盘叠加与运行态内存快照搭建多节点并发 KVM 沙箱集群 MCP（内存快照秒级回滚），排查修复模拟网络环境降权后特权端口静默失效问题，并设计免改客户机的透明重定向真网代理与双向明文抓包链路；改造静态反编译 MCP 服务，定位修复反编译子进程输出占满管道缓冲区导致的父子进程死锁，以及长连接单会话断开触发后端全局运行时终止的问题，改为协议感知的生命周期管理、多项目锁隔离与按需函数反汇编。</li>
+      <li><strong>高基数二进制序列建模与伪装样本身份矛盾核验</strong>：将数千万规模的 32-bit 二进制分块哈希拆分为 16-bit 高低位子块并经一维卷积还原局部语义以控制词表膨胀，基于 <strong>Transformer Encoder</strong> 建模跨区段依赖，结合类别平衡损失、对抗训练与 ONNX INT8 量化交付低资源环境推理；针对伪装样本在小样本下直接训练黑盒分类器严重过拟合外壳且要求极低误报的问题，重构为“样本外显声称身份（视觉结构、内部代码字符串分布）与数字签名真实身份”的跨模态矛盾核验，在跨版本留出验证集上保持零误报与高检出。</li>
     </ul>
   </article>
 </section>
@@ -56,9 +55,9 @@ build:
 <section class="resume-section resume-skills-section" aria-labelledby="skills-heading">
   <header class="resume-section-heading"><h2 id="skills-heading">核心技术栈</h2></header>
   <div class="resume-skill-grid">
-    <article><h3>Agent Runtime</h3><p>异步执行循环、Long-Horizon Goal、Mid-Turn Steering、Subagent 排队调度、事件触发、MCP/OAuth、SDK</p></article>
+    <article><h3>Agent Runtime</h3><p>异步执行循环、Long-Horizon Goal、Mid-Turn Steering、Subagent 容量准入调度、事件队列、SDK 契约</p></article>
     <article><h3>上下文与记忆</h3><p>前缀缓存复用（Prefix Caching）、分层上下文压缩与 Checkpoint 回放、加密压缩态续接、Dream 异步记忆与 Skills</p></article>
-    <article><h3>可靠性与沙箱</h3><p>KVM 薄盘快照沙箱集群、项目锁隔离与管道阻塞排查、进程权限隔离（ACL）、跨 Provider 熔断、Langfuse</p></article>
+    <article><h3>系统与安全边界</h3><p>KVM 薄盘快照沙箱集群、透明代理抓包链、项目锁隔离与管道死锁排查、进程权限隔离（ACL）、跨 Provider 熔断</p></article>
     <article><h3>机器学习与语言</h3><p>Python（asyncio）、C/C++；PyTorch、Transformer 判别建模、多示例学习（MIL）、ONNX INT8 量化推理部署</p></article>
   </div>
 </section>
@@ -81,7 +80,7 @@ build:
       <h3>数据智能企业｜算法工程师</h3>
       <div class="resume-entry-meta"><time datetime="2023">2023 — 2024</time><span class="resume-badge">ALGORITHMS</span></div>
     </header>
-    <p class="resume-entry-scope">处理 TB 级设备传感器时序数据并构建多维特征，基于 PyTorch 完成多变量时序预测及巡检图像缺陷检测模型的训练部署。</p>
+    <p class="resume-entry-scope">处理 TB 级设备传感器时序数据，基于 PyTorch 完成多变量时序预测及巡检图像缺陷检测模型的训练部署。</p>
   </article>
 </section>
 
