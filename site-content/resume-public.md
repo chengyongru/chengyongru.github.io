@@ -88,7 +88,7 @@ build:
 <section class="resume-section resume-education" aria-labelledby="education-heading">
   <header class="resume-section-heading"><h2 id="education-heading">教育背景</h2></header>
   <article class="resume-education-entry">
-    <h3>全日制本科</h3>
+    <h3>211 高校｜全日制本科</h3>
     <time datetime="2019">2019 — 2023</time>
   </article>
 </section>
