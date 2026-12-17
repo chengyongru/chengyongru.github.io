@@ -39,7 +39,7 @@ RESUME_SOURCES = ("content/.resume/resume-agent.html", "content/.resume/resume-a
 def snapshot_resume_sources(root: Path) -> dict[str, tuple[int, int]]:
     paths = [root / name for name in RESUME_SOURCES]
     paths.extend(root / "scripts" / name for name in (
-        "build_resume.py", "staticrypt-resume-template.html", "resume-preview.js",
+        "build_resume.py", "lint_resume.py", "staticrypt-resume-template.html", "resume-preview.js",
     ))
     for extension in ("yml", "yaml", "toml", "json"):
         paths.extend(root.glob(f"hugo*.{extension}"))

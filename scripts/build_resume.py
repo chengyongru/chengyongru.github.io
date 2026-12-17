@@ -15,6 +15,8 @@ import tempfile
 import uuid
 from pathlib import Path
 
+import lint_resume
+
 
 STATICRYPT_VERSION = "3.5.4"
 RESUME_SALT = "9b3c805db46d1ae1a7c9eea5b3d3156b"
@@ -181,6 +183,7 @@ def publish_file(source: Path, destination: Path) -> None:
 def build_resumes(
     root: Path, sources: dict[str, Path], password: str, *, preview: bool = False
 ) -> list[Path]:
+    lint_resume.assert_valid_resumes(sources.values(), root=root)
     template = root / "scripts" / "staticrypt-resume-template.html"
     with tempfile.TemporaryDirectory(prefix="chengyongru-resume-") as temporary:
         temporary_root = Path(temporary)

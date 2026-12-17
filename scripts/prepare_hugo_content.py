@@ -22,6 +22,8 @@ from urllib.parse import quote, unquote, urlsplit
 
 import yaml
 
+import lint_resume
+
 
 FRONTMATTER_RE = re.compile(
     r"\A---[ \t]*\r?\n(?P<yaml>.*?)\r?\n---[ \t]*(?:\r?\n|\Z)",
@@ -385,6 +387,9 @@ def build_site(
     output_dir = reset_generated_dir(root, output_dir, ".hugo-content")
     static_output = reset_generated_dir(root, static_output, ".hugo-static")
     if skeleton_dir.is_dir():
+        public_resumes = sorted(skeleton_dir.glob("resume-*.md"))
+        if public_resumes:
+            lint_resume.assert_valid_resumes(public_resumes, root=root)
         shutil.copytree(skeleton_dir, output_dir, dirs_exist_ok=True)
 
     transformer = ContentTransformer(source_dir, static_output, published)
