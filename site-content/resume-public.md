@@ -51,7 +51,7 @@ build:
     <ul class="resume-highlights">
       <li><strong>自动逆向 Agent</strong>：基于 <code>nanobot</code> 发起并实现二进制逆向 Agent，接入样本分析平台与即时通讯渠道，多轮调度反编译与动态沙箱 MCP 工具交叉验证汇编地址与行为日志，将天级人力初筛压至<strong>数小时</strong>自动产出报告供安全团队定性。单任务累计处理<strong>数千万 Token（KV Cache 命中 95%+）</strong>，配合进程权限隔离与执行前审计保障无人值守安全。</li>
       <li><strong>动态沙箱集群与反编译 MCP 工具链</strong>：基于反检测 QEMU/KVM 搭建多节点动态沙箱集群 MCP，利用三层 <code>qcow2</code> 薄盘实现<strong>秒级内存快照回滚</strong>，配置免改虚拟机的透明代理真网抓包。主导静态反编译 MCP 并发改造，以多项目锁隔离与按需反汇编解决高并发子进程管道死锁。</li>
-      <li><strong>检测引擎全链路研发与训练 Infra</strong>：主导从大规模数据整理、模型选型设计、训练加速到低资源 CPU 部署的全链路换代。面向严格包体与纯 CPU 扫描性能约束，以 16-bit 哈希拆分（65K 词表）+ <code>stride=2 Conv1d</code> + 轻量 Transformer 与 INT8/ONNX Runtime 协同设计攻克近亿维词表瓶颈，单模型控至 <strong>10 MB 级（体积缩逾 70%）</strong>替代传统树模型，千万级样本基准上<strong>误报率下降超一个数量级、召回率提升十余个百分点</strong>。搭建 Parquet/Arrow <code>mmap</code> 零拷贝、PyTorch Lightning 与私有 WandB 训练评测 Infra，百万样本单 Epoch 由<strong>十余小时缩至半小时级</strong>。</li>
+      <li><strong>检测引擎全链路研发与训练 Infra</strong>：主导从亿级样本整理、模型选型设计、训练加速到低资源 CPU 部署的全链路换代。面向严格包体与纯 CPU 扫描性能约束，以 16-bit 哈希拆分（65K 词表）+ <code>stride=2 Conv1d</code> + 轻量 Transformer 与 INT8/ONNX Runtime 协同设计攻克近亿维词表瓶颈，单模型控至 <strong>10 MB 级（体积缩逾 70%）</strong>替代传统树模型，千万级样本基准上<strong>误报率下降超一个数量级、召回率提升十余个百分点</strong>。搭建 Parquet/Arrow <code>mmap</code> 零拷贝、PyTorch Lightning 与私有 WandB 训练评测 Infra，百万样本单 Epoch 由<strong>十余小时缩至半小时级</strong>。</li>
     </ul>
   </article>
 
