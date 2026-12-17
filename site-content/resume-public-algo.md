@@ -25,13 +25,13 @@ build:
       <h3>安全技术企业｜机器学习工程师</h3>
       <div class="resume-entry-meta"><time datetime="2025">2025 — 至今</time><span class="resume-badge">SECURITY</span></div>
     </header>
-    <p class="resume-entry-scope">负责大规模安全产品的恶意代码检测引擎换代、多模态与多示例检测算法、数百万弱监督数据与训练 Infra 建设及无人值守逆向 Agent 上线。</p>
+    <p class="resume-entry-scope">主导检测引擎从数据、架构选型、训练 Infra 到低资源部署的全链路换代，及多模态检测与自动逆向 Agent。</p>
     <ul class="resume-highlights">
-      <li><strong>二进制检测引擎换代与量化</strong>：面向低内存与纯 CPU 推理限制，将恶意代码检测模型由传统树模型换代为 Transformer Encoder。针对数千万规模 32-bit 哈希设计 16-bit 拆分（词表 65K）与 <code>stride=2 Conv1d</code> 合并高低 16-bit 还原单哈希表征，配合 CBLoss（长尾失衡）、梯度对抗训练（变种鲁棒）与 ONNX INT8 量化压至 <strong>10 MB 级（体积缩小逾 70%）</strong>。千万级裸模型基准上<strong>误报率下降超一个数量级、召回率提升十余个百分点</strong>。</li>
-      <li><strong>多模态多示例检测与长脚本 Max-MIL 训练</strong>：设计融合静态结构、字符串与 BPE 动态 API 序列的 Attention 多示例模型，在仅有包级标签且动态行为未触发时定位高权重可疑子流辅助排误报，引入广义交叉熵损失抑制标签噪声，较原线上基线在数十万去重样本上 <strong>F1 提升约 4 个百分点</strong>。针对超长脚本滑窗数千分块显存溢出（防恶意载荷藏于大段填充后被截断），用 Max-MIL 方案以 <code>no_grad</code> 分批定位最大 Logit 块再单块回传梯度，避免截断并控住显存。</li>
-      <li><strong>弱监督标签清理与同源去重</strong>：面向数百万弱监督样本实现 EM 版 Dawid-Skene 估计多扫描源混淆矩阵并剔除高冲突源，<strong>清理近两成冲突白标签</strong>。为筛选二进制样本并防止同源变种跨训练/测试集泄漏，设计基于 TLSH 二值表示的 HNSW 近似粗排 + 精确重排，替代线性扫描并<strong>清掉逾六成机械变种冗余</strong>。定位打包外壳特征同构污染与跨年概念漂移，剥离外壳并建立按时间切分的泛化评测标准，暴露并消除同源与外壳导致的离线虚高。</li>
-      <li><strong>训练 Infra 与吞吐优化</strong>：特征提取侧用 <code>py-spy</code> 定位并修复第三方 C++ 二进制解析扩展持 GIL 死循环，以 C/Python 内存流解包替代临时文件读写提速<strong>数倍</strong>。训练侧以离线 Apache Arrow <code>mmap</code> 零拷贝替代散文件 I/O，百万样本单 Epoch 由<strong>十余小时 → 半小时级</strong>。</li>
-      <li><strong>自动逆向 Agent 与动态沙箱</strong>：基于 <code>nanobot</code> 实现二进制逆向 Agent，协同基于反检测 QEMU/KVM 搭建的多节点薄盘快照沙箱集群 MCP（秒级回滚）及并发改造后的静态反编译 MCP（解决管道死锁与单连接误停全局后端）做静动态交叉验证。依托前缀缓存与上下文压缩支撑单任务千万级 Token（<strong>KV Cache 命中 95%+</strong>），数小时产出初筛报告<strong>替代人工天级初筛</strong>，用进程权限隔离与执行前审计保障无人值守运行。</li>
+      <li><strong>二进制检测架构设计与极致部署</strong>：针对严格包体与纯 CPU 扫描延迟约束，用轻量 Transformer Encoder 替代硬编码传统树模型。直面数千万 32-bit 哈希致朴素嵌入表体积爆炸无法本地部署的问题，设计 16-bit 拆分（65K 词表）与 <code>stride=2 Conv1d</code> 融合还原单哈希表征并压缩序列长度，配合 CBLoss（长尾失衡）、梯度对抗训练（变种鲁棒）与 INT8/ONNX Runtime 协同优化（单模型 <strong>10 MB 级、体积缩逾 70%</strong>，精度近乎无损），突破体积与 CPU 扫描耗时瓶颈，千万级样本基准上<strong>误报率下降超一个数量级、召回率提升十余个百分点</strong>。</li>
+      <li><strong>多模态多示例检测与长脚本 <code>Max-MIL</code> 训练</strong>：设计融合静态结构、字符串与 BPE 动态 API 序列的 Attention 多示例模型，在仅有包级标签且动态行为未触发时定位高权重可疑子流辅助排误报，引入广义交叉熵损失抑制标签噪声，在数十万去重样本上较线上基线 <strong>F1 提升约 4 个百分点</strong>。针对超长脚本滑窗数千分块显存溢出（避免截断漏检填充隐藏载荷），用 <code>Max-MIL</code> 以 <code>no_grad</code> 分批定位最大 Logit 块单块回传梯度控显存。</li>
+      <li><strong>弱监督标签清理与同源去重</strong>：面向数百万弱监督样本实现 EM 版 Dawid-Skene 估计多扫描源混淆矩阵并剔除冲突源，<strong>清理近两成冲突白标签</strong>。设计 TLSH 二值表示的 HNSW 粗排 + 精确重排防同源变种跨集泄漏，<strong>清掉逾六成机械变种冗余</strong>。剥离打包外壳同构特征并建立按时间切分的泛化评测，消除同源与外壳导致的离线虚高。</li>
+      <li><strong>端到端训练 Infra 搭建与加速</strong>：从零搭建覆盖特征入库、离线数据集构建、PyTorch Lightning 训练、私有 WandB 实验追踪到 ONNX 自动导出与数值对齐校验的训练评测 Infra。特征侧以 C/Python 内存流解包替代磁盘临时文件提速<strong>数倍</strong>，向量化重构百万级样本特征标签合并（<strong>小时级 → 分钟级</strong>）。训练侧以离线 Apache Arrow <code>mmap</code> 零拷贝替代散文件 I/O，消除数据加载瓶颈，百万样本单 Epoch 由<strong>十余小时缩至半小时级</strong>。</li>
+      <li><strong>自动逆向 Agent 与动态沙箱</strong>：基于 <code>nanobot</code> 实现二进制逆向 Agent，协同反检测 QEMU/KVM 多节点快照沙箱 MCP（秒级回滚）及并发改造静态反编译 MCP（解决死锁与误停后端）做静动态交叉验证。单任务处理<strong>数千万 Token（KV Cache 命中 95%+）</strong>，数小时产出报告<strong>替代天级人工初筛</strong>，以权限隔离与审计保障无人值守。</li>
     </ul>
   </article>
 
@@ -65,8 +65,8 @@ build:
       </div>
     </header>
     <ul class="resume-highlights">
-      <li><strong>上下文管理、前缀缓存优化与长期记忆</strong>：从底层共同自研 HKUDS 轻量 Agent 运行框架（<strong>50K+ Stars</strong>，接入 19 个渠道与 30+ 模型），承担全仓约半数核心代码开发与社区 PR 评审合入。设计不破坏 Prefix Cache 的增量摘要压缩、空闲预压缩与窗口缩小时按工具调用边界分段滚动压缩，结合 MCP 工具按需加载降低长任务 Token 成本，并基于同一套摘要实现免向量库的长期记忆抽取。</li>
-      <li><strong>长周期任务、流式状态同步与形式化验证</strong>：支持后台子 Agent 异步并行执行与随时切回前台接管，统一封装多模型 Function Calling 与流式协议并实现异常自动熔断切换，维护 <code>bwrap</code>/<code>seatbelt</code> 命令执行沙箱。针对 WebSocket 弱网断线重连与多会话并发切换的状态错乱问题，建立十余组 TLA+/TLC 形式化模型（单组穷举 <strong>47 万+ 状态</strong>）并在真实客户端代码上回放验证。</li>
+      <li><strong>上下文管理、Prefix Cache 优化与长期记忆</strong>：纯自研 HKUDS 轻量 Agent Runtime（<strong>50K+ Stars</strong>，支持 19 个 IM 渠道与 30+ 模型），承担约半数核心开发与 PR 评审合入。设计不破坏 Prefix Cache 的尾追加摘要压缩、空闲预压缩与按工具调用边界的跨窗口滚动压缩，配合 MCP Tool Search 控制 Token 成本，基于同一套摘要实现无向量库长期记忆抽取。</li>
+      <li><strong>长程任务、流式状态同步与形式化验证</strong>：支持子 Agent 异步并发执行与随时切回前台接管，统一封装多模型 Tool Calling 与流式协议并实现异常自动 Failover，维护 <code>bwrap</code>/<code>seatbelt</code> 命令执行沙箱。针对 WebSocket 断线重连与多会话并发切换的状态错乱，建立十余组 TLA+ 状态机模型（TLC 单组最高穷举 <strong>47 万+ 状态</strong>）并在客户端代码自动回放验证。</li>
     </ul>
   </article>
 </section>
@@ -76,8 +76,8 @@ build:
   <div class="resume-skill-grid">
     <article><h3>模型与算法</h3><p>PyTorch、Transformer、Attention 多示例学习、广义交叉熵抗噪损失、梯度对抗训练、CBLoss</p></article>
     <article><h3>数据与检索</h3><p>EM / Dawid-Skene 弱监督去噪、按时间切分概念漂移评估、TLSH 二值表示与 HNSW 相似检索</p></article>
-    <article><h3>训练与推理</h3><p>Apache Arrow <code>mmap</code> 零拷贝、C/Python 内存流扩展、ONNX INT8 量化与低资源推理、C++ IPC 与内存排查</p></article>
-    <article><h3>系统与 Agent</h3><p>Python/asyncio、C/C++、Linux、Agent Runtime、KV/Prefix Cache、TLA+/TLC、QEMU/KVM 沙箱、反编译</p></article>
+    <article><h3>训练与推理</h3><p>PyTorch Lightning、WandB、Arrow <code>mmap</code>/Parquet 管线、模型压缩与低资源 CPU 推理优化、C++ 内存排查</p></article>
+    <article><h3>系统与 Agent</h3><p>Python/asyncio、C/C++、Linux、Agent Runtime、KV Cache、TLA+/TLC、QEMU/KVM 沙箱、反编译</p></article>
   </div>
 </section>
 
