@@ -65,7 +65,7 @@ build:
       </div>
     </header>
     <ul class="resume-highlights">
-      <li><strong>上下文管理、Prefix Cache 优化与长期记忆</strong>：纯自研 HKUDS 轻量 Agent Runtime（<strong>50K+ Stars</strong>，支持 19 个 IM 渠道与 30+ 模型），承担约半数核心开发与 PR 评审合入。设计不破坏 Prefix Cache 的尾追加摘要压缩、空闲预压缩与按工具调用边界的跨窗口滚动压缩，配合 MCP Tool Search 控制 Token 成本，基于同一套摘要实现无向量库长期记忆抽取。</li>
+      <li><strong>上下文管理、Prefix Cache 优化与长期记忆</strong>：纯自研 HKUDS 轻量 Agent Runtime（<strong>50K+ Stars</strong>，支持 18 个 IM 渠道与 30+ 模型），承担约半数核心开发与 PR 评审合入。设计不破坏 Prefix Cache 的尾追加摘要压缩、空闲预压缩与按工具调用边界的跨窗口滚动压缩，配合 MCP Tool Search 控制 Token 成本，基于同一套摘要实现无向量库长期记忆抽取。</li>
       <li><strong>长程任务、流式状态同步与形式化验证</strong>：支持子 Agent 异步并发执行与随时切回前台接管，统一封装多模型 Tool Calling 与流式协议并实现异常自动 Failover，维护 <code>bwrap</code>/<code>seatbelt</code> 命令执行沙箱。针对 WebSocket 断线重连与多会话并发切换的状态错乱，建立十余组 TLA+ 状态机模型（TLC 单组最高穷举 <strong>47 万+ 状态</strong>）并在客户端代码自动回放验证。</li>
     </ul>
   </article>

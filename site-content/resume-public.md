@@ -27,7 +27,7 @@ build:
         <span class="resume-badge">MAINTAINER</span>
       </div>
     </header>
-    <p class="resume-entry-scope">HKUDS 轻量 Agent Runtime（<strong>50K+ Stars</strong>），纯自研核心，支持 WebUI/CLI 及微信/飞书/Slack 等 19 个 IM 渠道与 30+ 模型，承担全仓约半数核心开发与 PR 评审合入，维护 <a href="https://nanobot.wiki" target="_blank" rel="noopener noreferrer">nanobot.wiki</a>。</p>
+    <p class="resume-entry-scope">HKUDS 轻量 Agent Runtime（<strong>50K+ Stars</strong>），纯自研核心，支持 WebUI/CLI 及微信/飞书/Slack 等 18 个 IM 渠道与 30+ 模型，承担全仓约半数核心开发与 PR 评审合入，维护 <a href="https://nanobot.wiki" target="_blank" rel="noopener noreferrer">nanobot.wiki</a>。</p>
     <ul class="resume-highlights">
       <li><strong>上下文管理、缓存优化与长期记忆</strong>：设计不破坏 Prefix Cache 的尾追加摘要压缩、缓存过期前空闲预压缩及按工具调用边界的跨窗口滚动压缩，配合 MCP Tool Search 控制长程 Token 成本。基于同一套对话摘要实现无向量库的后台长期记忆抽取与 Skills 复用。</li>
       <li><strong>长程任务、多 Agent 协同与多模型容错</strong>：支持复杂长任务跨多轮压缩持续追踪目标、断点恢复与运行中追加指令纠偏。统一主对话与子 Agent 的运行和持久化机制，子 Agent 异步并发执行，支持随时切回前台接管。封装 30+ 模型在 Tool Calling、流式输出与推理字段上的协议差异，实现超时、限流与异常截断的自动 Failover 与熔断。</li>
