@@ -1,0 +1,432 @@
+/* ==========================================================================
+   Editorial Tech Typography System (Scheme A + Cuvii Typography Refinements)
+   - Display / Headings : Newsreader Variable (optical size) + Noto Serif SC
+   - Body Prose / UI    : Inter Variable (optical weight) + curated CJK sans
+   - Code / Counts      : Geist Mono Variable + tabular-nums
+   - Signature / Meta   : Nothing You Could Do (preserved on logo & post/archive meta)
+   - Resume Isolation   : Keeps 1rem = 16px and leaves .resume-paper untouched
+   ========================================================================== */
+
+/* 1. Self-hosted Variable Webfonts & Calibrated Fallbacks (Anti-CLS) */
+
+@font-face {
+    font-family: "Inter Variable";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Inter Variable";
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin-wght-italic.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Inter Fallback";
+    src: local("Arial");
+    size-adjust: 106.92%;
+    ascent-override: 90.61%;
+    descent-override: 22.56%;
+    line-gap-override: 0%;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Newsreader Variable";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    size-adjust: 105%;
+    src: url("/fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Newsreader Variable";
+    font-style: italic;
+    font-weight: 200 800;
+    font-display: swap;
+    size-adjust: 105%;
+    src: url("/fonts/newsreader-latin-opsz-italic.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Newsreader Fallback";
+    src: local("Georgia");
+    size-adjust: 99.2%;
+    ascent-override: 96%;
+    descent-override: 24.6%;
+    line-gap-override: 0%;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Geist Mono Variable";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* 2. Root Typography Tokens & Measure
+   Note: Never alter html font-size (keep 1rem = 16px for resume.css). */
+
+:root {
+    --font-sans: "Inter Variable", "Inter Fallback", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Newsreader Variable", "Newsreader Fallback", "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+    --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "PingFang SC", "Microsoft YaHei UI", monospace;
+    --font-signature: "Nothing You Could Do", cursive;
+
+    --body-weight: 430;
+    --main-width: 680px;
+    --content-gap: 1.22em;
+}
+
+:root[data-theme="dark"] {
+    /* Counter optical halation on dark surfaces */
+    --body-weight: 400;
+}
+
+/* 3. Base Body & Resume-Safe Defaults */
+
+body {
+    font-family: var(--font-sans);
+    font-kerning: normal;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body:not(:has(.resume-paper)) {
+    font-size: 16.5px;
+    font-weight: var(--body-weight);
+    line-height: 1.72;
+    letter-spacing: -0.006em;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+:where(code, pre, kbd, samp) {
+    font-family: var(--font-mono);
+    letter-spacing: 0;
+    font-feature-settings: "liga" 0, "calt" 1;
+}
+
+/* 4. CJK-Latin Autospace & Line-Breaking Refinements */
+
+.post-content,
+.entry-content,
+.post-title,
+.post-description,
+.entry-header h2,
+.page-header h1,
+.archive-entry-title,
+details.toc {
+    text-autospace: normal;
+}
+
+.post-content {
+    line-height: 1.78;
+}
+
+.post-content :is(p, li, blockquote, dd),
+.entry-content p {
+    text-wrap: pretty;
+    hanging-punctuation: first allow-end;
+}
+
+/* 5. Editorial Serif Headings & Proximity ("内紧外松") Hierarchy */
+
+.post-title,
+.page-header h1,
+.first-entry .entry-header h1,
+.entry-header h2,
+.archive-year-header,
+.archive-month-header,
+.md-content :is(h1, h2, h3) {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-feature-settings: "kern" 1, "liga" 1;
+    text-wrap: balance;
+}
+
+.post-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.15rem);
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+}
+
+.page-header h1 {
+    font-size: clamp(1.65rem, 3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.26;
+    letter-spacing: -0.02em;
+}
+
+.entry-header h2 {
+    font-size: 1.32rem;
+    font-weight: 600;
+    line-height: 1.36;
+    letter-spacing: -0.012em;
+}
+
+.md-content h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin: 2.4em 0 0.72em;
+}
+
+.md-content h2 {
+    font-size: 1.42rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    margin: 2.35em 0 0.68em;
+}
+
+.md-content h3 {
+    font-size: 1.16rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    margin: 1.9em 0 0.55em;
+}
+
+.md-content h4 {
+    font-family: var(--font-sans);
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.008em;
+    margin: 1.6em 0 0.45em;
+    text-wrap: balance;
+}
+
+.md-content h5 {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.45;
+    margin: 1.4em 0 0.4em;
+}
+
+.md-content h6 {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin: 1.4em 0 0.4em;
+}
+
+.md-content > :first-child {
+    margin-top: 0;
+}
+
+.md-content :is(h1, h2, h3, h4) + :is(h2, h3, h4, h5) {
+    margin-top: 0.85em;
+}
+
+/* 6. Inline Code, Code Blocks, Emphasis, Links, Blockquotes, Captions & Tables */
+
+.md-content :is(strong, b) {
+    font-weight: 620;
+    color: var(--primary);
+}
+
+.md-content a:not(.anchor, .source-chip) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
+    text-decoration-color: color-mix(in srgb, currentColor 36%, transparent);
+    transition: text-decoration-color 140ms ease, color 140ms ease;
+}
+
+.md-content a:not(.anchor, .source-chip):hover {
+    text-decoration-color: currentColor;
+}
+
+.post-content :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    font-weight: 450;
+    padding: 0.14em 0.38em;
+    border-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+.md-content pre code {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.65;
+    padding: 14px 16px;
+    word-break: normal;
+    overflow-wrap: normal;
+    tab-size: 2;
+}
+
+.highlight pre.chroma code {
+    padding: 12px 0;
+}
+
+.highlight pre.chroma .line .cl,
+.chroma .ln {
+    padding: 0 14px;
+}
+
+.md-content blockquote {
+    margin: 1.45em 0;
+    padding-inline-start: 1.15em;
+    border-inline-start: 2px solid var(--tertiary);
+    color: color-mix(in srgb, var(--content) 86%, var(--secondary));
+    font-size: 0.96em;
+}
+
+/* Image + immediately following italic caption paragraph (*图 1｜...*) */
+.md-content p:has(> img:only-child) {
+    margin-block: 1.5em 0.55em;
+}
+
+.md-content p:has(> img:only-child) + :is(
+    p:has(> em:only-child),
+    p:has(> em:first-child + :is(sup, a.source-chip):last-child)
+) {
+    margin-block: 0 1.65em;
+    color: var(--secondary);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    text-align: center;
+}
+
+.md-content p:has(> img:only-child) + :is(
+    p:has(> em:only-child),
+    p:has(> em:first-child + :is(sup, a.source-chip):last-child)
+) > em:first-child {
+    font-style: normal;
+}
+
+.md-content table:not(.highlighttable, .highlight table, .gist .highlight) {
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.md-content table:not(.highlighttable, .highlight table, .gist .highlight) thead th {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* 7. Navigation, Signature Logo, Metadata, Cards, TOC & Archives */
+
+.logo a {
+    font-family: var(--font-signature);
+    letter-spacing: 0;
+}
+
+.menu a {
+    font-size: 0.925rem;
+    font-weight: 450;
+    letter-spacing: -0.005em;
+}
+
+.breadcrumbs,
+.breadcrumbs a {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+.post-meta,
+.post-entry .entry-footer,
+.archive-meta {
+    font-family: var(--font-signature);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+.post-meta {
+    margin-top: 8px;
+}
+
+.entry-content {
+    font-size: 0.925rem;
+    line-height: 1.68;
+    margin: 8px 0 12px;
+}
+
+.home-info .entry-content {
+    font-size: 1.02rem;
+    line-height: 1.72;
+}
+
+details.toc .title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+details.toc .inner a {
+    font-size: 0.875rem;
+    font-weight: 430;
+    line-height: 1.6;
+}
+
+.archive-year-header {
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.archive-month-header {
+    font-size: 1.12rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.archive-entry-title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 460;
+    line-height: 1.5;
+}
+
+.archive-count {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+.source-chip {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0;
+}
+
+@media screen and (max-width: 600px) {
+    body:not(:has(.resume-paper)) {
+        font-size: 15.75px;
+    }
+
+    .md-content h2 {
+        font-size: 1.3rem;
+    }
+
+    .md-content h3 {
+        font-size: 1.1rem;
+    }
+}
